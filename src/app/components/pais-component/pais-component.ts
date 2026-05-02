@@ -23,7 +23,14 @@ export class PaisComponent {
 
   cargarPaises() : void { 
     this.paisService.obtenerPaises().subscribe({
-      
+      next: (data) => {
+        this.paises.set(data);
+        this.cargando.set(false);
+      },
+      error: (err) => {
+        console.error('Error al cargar los países:', err);
+        this.error.set('Error al cargar los paises.');
+      }
     })
   }
 }
